@@ -1,0 +1,60 @@
+{
+  "id": "yandex-speechkit",
+  "name": "Yandex SpeechKit (STT/TTS)",
+  "version": "1.0.0",
+  "description": "STT и TTS через Yandex SpeechKit (движок Алисы): распознавание и синтез речи.",
+  "kind": "lua",
+  "main": "main.lua",
+  "api": 1,
+  "category": "assistant",
+  "provides": ["stt", "tts"],
+  "min_core": "0.10.5",
+  "permissions": ["network"],
+  "network_allow": [
+    "stt.api.cloud.yandex.net",
+    "tts.api.cloud.yandex.net"
+  ],
+  "settings": [
+    {
+      "key": "speechkit_api_key",
+      "label": "SpeechKit API-ключ",
+      "type": "password",
+      "required": true,
+      "hint": "Сервисный API-ключ Яндекс.Облака (роли speechkit-stt.user / speechkit-tts.user)"
+    },
+    {
+      "key": "speechkit_folder_id",
+      "label": "SpeechKit Folder ID",
+      "type": "text",
+      "required": true,
+      "hint": "id каталога Яндекс.Облака, где включён SpeechKit"
+    },
+    {
+      "key": "speechkit_voice",
+      "label": "SpeechKit голос (по умолчанию)",
+      "type": "select",
+      "default": "alena",
+      "hint": "alena — это голос Алисы",
+      "options": [
+        "alena",
+        "filipp",
+        "jane",
+        "omazh",
+        "zahar",
+        "ermil"
+      ]
+    },
+    {
+      "key": "speechkit_emotion",
+      "label": "SpeechKit эмоция",
+      "type": "select",
+      "default": "neutral",
+      "hint": "Доступна не для всех голосов",
+      "options": [
+        "neutral",
+        "good",
+        "evil"
+      ]
+    }
+  ]
+}
